@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета тестування ОШС</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Кольори, шрифт і радіуси - з дизайн-системи SICH «514 DeSys core tokens» (ОШС v11).
+   Світла тема з білим фоном за замовчуванням, темна через data-theme="dark". Акцент - «clay» (шавлієвий зелений),
+   «свої» #80E0FF - заливка APP-6 для оцінених ситуацій. Шрифт Onest. */
+:root{color-scheme:light;
+  --bg:light-dark(#ffffff,#151515);--paper:light-dark(#f4f2ec,#20201e);--raised:light-dark(#e6e4dc,#323232);
+  --ink:light-dark(#1f1e1b,#ecebe6);--soft:light-dark(#3a3935,#c9c8c4);--muted:light-dark(#5d5b55,#a3a29c);
+  --line:light-dark(#d3d0c6,#3a3a38);--rule:light-dark(#5d5b55,#a3a29c);
+  --ctl-line:color-mix(in oklab,var(--ink) 26%,transparent);--ctl-fill:color-mix(in oklab,var(--ink) 5%,transparent);
+  --friend:#80e0ff;--friend-ink:#0b0f11;
+  --act:light-dark(#3d6b35,#93c48b);--act-ink:light-dark(#ffffff,#151515);--act-soft:light-dark(#e3eedf,#1f2b1e);
+  --red:light-dark(#b3263b,#f2878f);--red-soft:light-dark(#f7dfe1,#3a1f22);
+  --r-ctl:8px;--r-input:4px;--r-card:8px;
+  --font:Onest,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+.head{border-top:6px solid var(--act);padding:28px 0 22px}
+.head-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:end}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px}
+.lead{margin:0;max-width:56ch;font-size:17px}
+.meta{margin-top:14px;color:var(--muted);font-size:14px}
+.orbat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grp-name{font-size:13px;font-weight:700;line-height:1.25;min-height:3.1em;display:flex;align-items:flex-end;gap:4px;border-bottom:1.5px solid var(--rule);padding-bottom:4px;margin-bottom:8px}
+.grp-name span{color:var(--muted);font-weight:500}
+.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.fr{aspect-ratio:3/2;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 13px var(--font);display:grid;place-items:center;cursor:pointer;padding:0;border-radius:0;transition:background .2s}
+.fr:hover{outline:2px solid var(--act);outline-offset:1px}
+.fr.done{background:var(--friend);color:var(--friend-ink)}
+.fr.na{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--line) 4px 6px);color:var(--muted);border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:12px;border:2px solid var(--ink);vertical-align:-1px;margin-right:6px}
+.legend .l-done i{background:var(--friend)}
+.legend .l-skip i{border-style:dashed;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 5px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:14px;height:48px}
+.bar b{font-weight:800;white-space:nowrap}
+.mini{flex:1;display:flex;gap:3px}
+.mini span{flex:1;height:10px;border:1.5px solid var(--ink)}
+.mini span.done{background:var(--friend)}
+.mini span.na{border-style:dashed;border-color:var(--muted)}
+.mini span.gap{flex:0 0 6px;border:0}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;min-width:44px;text-align:right}
+.how{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.how ul{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.scales{display:grid;gap:10px}
+.sc-name{font-weight:700;font-size:14px;margin-bottom:4px}
+.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;font-size:12px;line-height:1.25}
+.sc-row div{background:var(--paper);padding:6px 6px 7px;border-top:3px solid var(--line);border-radius:0 0 var(--r-input) var(--r-input)}
+.sc-row div b{display:block;font-size:15px}
+.sc-row div:nth-child(4),.sc-row div:nth-child(5){border-top-color:var(--act)}
+section.sec{padding:34px 0 6px}
+.sec-h{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;border-top:2px solid var(--line);padding-top:14px}
+.sec-n{font-size:56px;line-height:.9;font-weight:800;font-stretch:112%}
+.sec-h h2{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.01em;margin:4px 0 0;font-weight:800;font-stretch:108%}
+.sec-lead{margin:10px 0 0;font-weight:600;background:var(--act-soft);color:var(--ink);border-left:3px solid var(--act);display:inline-block;padding:8px 12px;border-radius:0 var(--r-input) var(--r-input) 0}
+.body{margin-left:88px}
+.card{border:1px solid var(--line);background:var(--paper);padding:18px 20px;margin:14px 0;border-radius:var(--r-card)}
+.task{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;position:relative}
+.sym{width:56px;height:38px;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:17px;transition:background .2s}
+.task.done .sym{background:var(--friend);color:var(--friend-ink)}
+.task.skipped .sym{border-style:dashed;color:var(--muted)}
+.situation{font-weight:700;margin:0;padding-right:175px;font-size:17px;line-height:1.35}
+.action{margin:6px 0 0;color:var(--muted)}
+.action b{color:var(--ink);font-weight:600}
+.vid{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.vid a,.how a{color:var(--act);font-weight:600}
+.skip{position:absolute;top:14px;right:16px;font:500 13px var(--font);color:var(--muted);background:var(--ctl-fill);border:1px dashed var(--ctl-line);border-radius:var(--r-ctl);padding:5px 10px;cursor:pointer;transition:background-color .12s linear,color .12s linear}
+.skip:hover{color:var(--act-ink);background:var(--act);border-color:var(--act)}
+.task.skipped{background:var(--bg)}
+.task.skipped .rates,.task.skipped .cmt{display:none}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 10px}
+.rate-name{font-size:13px;font-weight:700;margin-bottom:6px}
+.rate-name span,.sc-q{font-weight:400;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ctl-line);border-radius:var(--r-ctl);overflow:hidden}
+.seg button{height:44px;border:0;border-left:1px solid var(--ctl-line);background:var(--ctl-fill);color:var(--ink);font:600 16px var(--font);cursor:pointer;transition:background-color .12s linear,color .12s linear}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--raised)}
+.seg button[aria-pressed=true]{background:var(--act);color:var(--act-ink)}
+.seg button:focus-visible,.chip:focus-visible,.fr:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.cap{font-size:13px;color:var(--muted);margin-top:5px;min-height:20px}
+.cap.on{color:var(--act);font-weight:700}
+textarea,input[type=text],input[type=email]{width:100%;font:16px var(--font);padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r-input);transition:border-color .12s linear,box-shadow .12s linear}
+textarea::placeholder,input::placeholder{color:var(--muted)}
+textarea{min-height:54px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--act);box-shadow:0 0 0 1px var(--act)}
+.field{margin:16px 0}
+.field:first-child{margin-top:0}
+.about-grid .field:nth-child(2){margin-top:0}
+.q-label{display:block;font-weight:700;margin-bottom:8px}
+.q-hint{font-weight:400;color:var(--muted);font-size:14px}
+.req{color:var(--red)}
+.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.about-grid .wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--ctl-line);background:var(--ctl-fill);color:var(--ink);padding:8px 13px;font:500 15px var(--font);cursor:pointer;border-radius:var(--r-ctl);transition:background-color .12s linear,color .12s linear}
+.chip:hover{background:var(--raised)}
+.chip[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+.finish{background:var(--paper);color:var(--ink);border-top:2px solid var(--act);margin-top:40px;padding:34px 0 40px}
+.finish h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+.finish p{margin:0 0 6px;max-width:62ch;color:var(--soft)}
+.gaps{display:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r-card);padding:18px 22px;margin:18px 0 6px;max-width:760px}
+.gaps.show{display:block}
+.gaps h3{margin:0 0 4px;font-size:20px;font-weight:800}
+.gaps p{opacity:1;margin:0 0 10px}
+.gaps ul{margin:0 0 14px;padding-left:20px}
+.gaps li{margin:3px 0}
+.gaps a{color:var(--act);font-weight:600}
+
+.need{outline:2px solid var(--red);outline-offset:3px;border-radius:var(--r-card)}
+.thanks{display:none}
+.finish.done .thanks{display:block}
+.finish.done .before{display:none}
+.thanks h2{color:var(--act)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{font:600 16px var(--font);padding:13px 22px;border:1px solid var(--act);background:var(--act);color:var(--act-ink);cursor:pointer;border-radius:var(--r-ctl);transition:filter .12s linear,background-color .12s linear,color .12s linear}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn.ghost{background:var(--ctl-fill);color:var(--ink);border-color:var(--ctl-line);font-weight:500}
+.btn.ghost:hover:not(:disabled){background:var(--act);border-color:var(--act);color:var(--act-ink);filter:none}
+.sent{margin-top:14px;font-weight:600;color:var(--red);min-height:24px}
+.btn:disabled{opacity:.6;cursor:default}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--raised);color:var(--ink);border-radius:var(--r-input);padding:10px 16px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+@media (max-width:860px){.head-grid{grid-template-columns:1fr;gap:22px}.how{grid-template-columns:1fr}.body{margin-left:0}}
+@media (max-width:600px){.sec-h{grid-template-columns:48px minmax(0,1fr)}.sec-n{font-size:40px}.task{grid-template-columns:1fr;gap:10px}.situation{padding-right:0}.skip{position:static;justify-self:start;order:3}.rates{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.sym{width:46px;height:32px;font-size:15px}.bar b{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap head">
+  <div class="head-grid">
+    <div>
+      <h1>Тестування модуля ОШС</h1>
+      <p class="lead">Приведіть свою копію управлінського штату у відповідність до оновленого офіційного і оцініть кожну ситуацію. Нас цікавить ваша думка як користувачів: що допомагає, що заважає, чого бракує.</p>
+      <div class="meta"><span id="cnt">19</span> ситуацій · 15-20 хвилин · кнопка «Надіслати» в кінці</div>
+    </div>
+    <div>
+      <div class="orbat" id="orbat"></div>
+      <div class="legend"><span class="l-done"><i></i>оцінено</span><span class="l-skip"><i></i>не стосується</span><span><i></i>ще не оцінено</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap bar-in"><b>Анкета ОШС</b><div class="mini" id="mini"></div><span class="pct" id="pct">0%</span></div></div>
+
+<main class="wrap">
+  <div class="how">
+    <ul>
+      <li>Офіційний штат вашого підрозділу оновлено, а управлінський уже враховує ці зміни. Зміни вносьте у свою копію управлінського штату, до спільного - коментарі й пропозиції. На облік у ПАБ це не впливає.</li>
+      <li>Як виконати кожну ситуацію, показано у <a href="https://drive.google.com/drive/folders/13IdELlD2kTzGiM4XcyUIcYZVEiZl3t_J" target="_blank" rel="noopener">відео-інструкціях</a> - номер відео вказано біля ситуації. У відео дії показано на перспективному штаті, у копії управлінського вони працюють так само.</li>
+      <li>Система ще в розробці: можливі помилки й неточні дані. Пишіть і про них.</li>
+      <li>Ситуацію, яка вас не стосується, позначте «Не стосується мене».</li>
+      <li>Не закривайте сторінку, доки не надішлете відповіді: кнопка в самому кінці.</li>
+    </ul>
+    <div class="scales" id="scales"></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><div class="sec-n"></div><h2>Про вас</h2></div>
+    <div class="body"><div class="card about-grid" id="about"></div></div>
+  </section>
+
+  <div id="sections"></div>
+
+  <section class="sec">
+    <div class="sec-h"><div class="sec-n">4</div><h2>Загальне враження</h2></div>
+    <div class="body"><div class="card" id="general"></div></div>
+  </section>
+</main>
+
+<div class="finish">
+  <div class="wrap">
+    <div class="before">
+      <h2>Надішліть відповіді</h2>
+      <p>Перед надсиланням ми перевіримо, чи все заповнено.</p>
+      <div class="gaps" id="gaps" role="alert" tabindex="-1"></div>
+      <div class="btns" id="main-btns"><button class="btn" id="send">Надіслати</button><button class="btn ghost" id="save" hidden>Зберегти у файл</button></div>
+      <div class="sent" id="sent" role="status"></div>
+    </div>
+    <div class="thanks">
+      <h2>Дякуємо! Відповіді надіслано</h2>
+      <p id="thanks-time"></p>
+      <p>Сторінку можна закрити. Якщо захочете щось змінити - напишіть організатору тестування.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// Спільний опис анкети - використовується в анкеті і в зведенні
+const VIDEOS = "https://drive.google.com/drive/folders/13IdELlD2kTzGiM4XcyUIcYZVEiZl3t_J";
+const FORM = {
+  version: 3,
+  title: "SICH: тестування модуля ОШС",
+  about: [
+    { id: "unit", label: "Підрозділ", type: "text", required: true },
+    { id: "callsign", label: "Позивний", type: "text", required: true },
+    { id: "role", label: "Ваша роль", type: "choice", options: ["Начальник штабу", "Командир підрозділу", "Персонал (кадри)", "Оперативно-чергова служба", "Представник служби", "Інше"] },
+    { id: "level", label: "Рівень вашого підрозділу", type: "choice", options: ["Бригада", "Батальйон", "Рота"] },
+    { id: "time", label: "Скільки часу працювали в SICH", type: "choice", options: ["Менше години", "1-3 години", "Понад 3 години"] }
+  ],
+  sections: [
+    {
+      id: "s1", title: "Штат і люди",
+      tasks: [
+        { n: 1, video: "1", situation: "Треба швидко зрозуміти стан підрозділу: хто є, хто доступний, які посади вакантні", action: "Залиште на екрані лише свій підрозділ і подивіться зведення на його картці" },
+        { n: 2, video: "2", situation: "Треба дізнатися все про бійця: посада, стан, що вміє", action: "Знайдіть людину через пошук і відкрийте її картку" },
+        { n: 3, video: "2", situation: "Треба знати, хто недоступний, коли повернеться, хто ТВО, хто приданий чи підпорядкований за БР", action: "Знайдіть таких людей у своєму підрозділі. Якщо когось із них у вас немає - пропустіть цю частину" }
+      ],
+      questions: [
+        { id: "q_people_data", label: "Яких даних про людей вам не вистачає?", type: "long" }
+      ]
+    },
+    {
+      id: "s2", title: "Управлінський штат за оновленим офіційним", short: "Управлінський штат",
+      lead: "Головне завдання: у своїй копії управлінського штату розставте людей, заповніть ролі і, де потрібно, змініть структуру відповідно до оновленого офіційного. Оцініть кожен крок.",
+      tasks: [
+        { n: 4, video: "3, 4", situation: "Треба почати роботу і зрозуміти, що змінилось в офіційному штаті", action: "Зробіть копію управлінського штату і порівняйте її з чинним офіційним" },
+        { n: 5, video: "1, 3", situation: "Структура підрозділу має змінитись", action: "Додайте, перенесіть або розформуйте підрозділ, додайте чи приберіть посаду" },
+        { n: 6, video: "3", situation: "Ви воюєте не за штаткою: треба зібрати групу (наприклад, на КП) з посад різних підрозділів", action: "Створіть підрозділ і перенесіть у нього посади з людьми" },
+        { n: 7, video: "2, 4", situation: "Треба поставити людей туди, де вони реально працюють", action: "Розставте людей на посади, зокрема з «Нерозподілених»" },
+        { n: 8, video: "4", situation: "Людей тимчасово залучили в інший підрозділ", action: "Перемістіть людей на строк, потім поверніть назад" },
+        { n: 9, video: "3", situation: "Треба сформувати екіпаж і визначити, хто пілот, а хто штурман", action: "Зберіть екіпаж і поставте ролі" },
+        { n: 10, video: "2", situation: "Роль людини змінилась або ще не визначена", action: "Змініть або зніміть роль і знайдіть людей без ролі" }
+      ],
+      questions: [
+        { id: "q_persp_ready", label: "Чи вдалося привести управлінський штат у відповідність до оновленого офіційного?", type: "choice", options: ["Так", "Частково", "Ні"] },
+        { id: "q_persp_time", label: "Скільки часу це зайняло?", type: "choice", options: ["Менше години", "1-3 години", "Понад 3 години", "Не завершив"] },
+        { id: "q_persp_missing", label: "Чого не вистачило?", type: "long" },
+        { id: "q_pab", label: "Коли в ПАБ щось змінюється, як вам краще?", type: "choice", options: ["Щоб у SICH змінювалось саме", "Щоб пропонувало, а я вирішую", "Щоб лише повідомляло"] }
+      ]
+    },
+    {
+      id: "s3", title: "Погодження і результат", short: "Погодження",
+      tasks: [
+        { n: 11, video: "5", situation: "Треба обговорити зміни з командиром чи НШ", action: "Залиште коментар або пропозицію до посади у спільному управлінському штаті" },
+        { n: 12, video: "6", situation: "Структуру треба показати на нараді чи в документі", action: "Експортуйте дошку в PDF: весь штат, свій підрозділ у фокусі або порівняння штатів" }
+      ]
+    }
+  ],
+  general: [
+    { id: "g_useful", label: "Що з протестованого вам потрібне, а що можна прибрати?", type: "long" },
+    { id: "g_unclear", label: "Яка логіка незрозуміла?", hint: "наприклад: офіційний і управлінський штат; посада і роль; «Нерозподілені»; БР", type: "long" },
+    { id: "g_missing", label: "Які функції обовʼязково треба додати для вашої роботи і де ви їх бачите?", hint: "на якому екрані або кроці", type: "long" },
+    { id: "g_tools", label: "Де ви зараз ведете цю роботу? Що SICH може замінити, а де доведеться робити двічі?", hint: "ПАБ, PICH, таблиці, планшет командира, чати", type: "long" },
+    { id: "g_ease", label: "Загалом: наскільки легко працювати в SICH?", type: "scale", scale: "ease" },
+    { id: "g_use", label: "Загалом: як часто ви користувалися б таким інструментом?", type: "scale", scale: "use" }
+  ],
+  scales: {
+    ease: { name: "Зручність", question: "Наскільки легко було це зробити?", labels: ["Не вийшло", "Вийшло, але важко", "Нормально", "Легко", "Дуже легко"] },
+    use: { name: "Користь", question: "Як часто це потрібно у вашій роботі?", labels: ["Мені не потрібно", "Рідко", "Іноді", "Часто", "Щодня"] }
+  }
+};
+
+</script>
+<script>
+{
+  const answers = { about: {}, tasks: {}, questions: {}, general: {} };
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const k in attrs || {}) {
+      if (k === "class") e.className = attrs[k];
+      else if (k === "text") e.textContent = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    kids.forEach(c => c != null && e.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
+    return e;
+  };
+  const allTasks = FORM.sections.flatMap(s => s.tasks);
+  document.getElementById("cnt").textContent = allTasks.length;
+
+  // Легенда шкал
+  const scBox = document.getElementById("scales");
+  ["ease", "use"].forEach(k => {
+    const d = FORM.scales[k];
+    const row = el("div", { class: "sc-row" });
+    d.labels.forEach((l, i) => row.appendChild(el("div", {}, el("b", { text: String(i + 1) }), l)));
+    scBox.appendChild(el("div", {}, el("div", { class: "sc-name" }, d.name + " ", el("span", { class: "sc-q", text: "- " + d.question.toLowerCase() })), row));
+  });
+
+  // Схема знаків
+  const orbat = document.getElementById("orbat"), mini = document.getElementById("mini");
+  FORM.sections.forEach((s, i) => {
+    const fr = el("div", { class: "frames" });
+    s.tasks.forEach(t => {
+      const b = el("button", { type: "button", class: "fr", id: "fr-" + t.n, title: t.situation, "aria-label": "Ситуація " + t.n, text: String(t.n) });
+      b.addEventListener("click", () => document.getElementById("task-" + t.n).scrollIntoView());
+      fr.appendChild(b);
+      mini.appendChild(el("span", { id: "mi-" + t.n }));
+    });
+    if (i < FORM.sections.length - 1) mini.appendChild(el("span", { class: "gap" }));
+    const short = s.short || s.title.split(" - ")[0];
+    orbat.appendChild(el("div", {}, el("div", { class: "grp-name" }, el("div", {}, el("span", { text: (i + 1) + " " }), short)), fr));
+  });
+
+  function chips(options, onPick) {
+    const box = el("div", { class: "chips" });
+    options.forEach(o => {
+      const b = el("button", { type: "button", class: "chip", "aria-pressed": "false", text: o });
+      b.addEventListener("click", () => {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        box.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", String(on));
+        onPick(on ? o : "");
+      });
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function scale(kind, onPick) {
+    const d = FORM.scales[kind];
+    const row = el("div", { class: "seg", role: "group", "aria-label": d.name });
+    const cap = el("div", { class: "cap", text: "1 - " + d.labels[0].toLowerCase() + " … 5 - " + d.labels[4].toLowerCase() });
+    const idle = cap.textContent;
+    for (let v = 1; v <= 5; v++) {
+      const b = el("button", { type: "button", "aria-pressed": "false", title: d.labels[v - 1], text: String(v) });
+      b.addEventListener("click", () => {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        row.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", String(on));
+        cap.textContent = on ? v + " - " + d.labels[v - 1] : idle;
+        cap.classList.toggle("on", on);
+        onPick(on ? v : null);
+      });
+      row.appendChild(b);
+    }
+    return el("div", {}, row, cap);
+  }
+  function question(q, store) {
+    const f = el("div", { id: "f-" + q.id, class: "field" + (q.type === "choice" || q.type === "long" ? " wide" : "") });
+    const lab = el("label", { class: "q-label", for: "q-" + q.id, text: q.label });
+    if (q.required) lab.append(" ", el("span", { class: "req", text: "*" }));
+    if (q.hint) lab.append(" ", el("span", { class: "q-hint", text: "(" + q.hint + ")" }));
+    f.appendChild(lab);
+    if (q.type === "choice") f.appendChild(chips(q.options, v => { store[q.id] = v; update(); }));
+    else if (q.type === "scale") f.appendChild(scale(q.scale, v => { store[q.id] = v; update(); }));
+    else {
+      const i = q.type === "long" ? el("textarea", { id: "q-" + q.id }) : el("input", { id: "q-" + q.id, type: q.type === "email" ? "email" : "text", autocomplete: q.type === "email" ? "email" : "off" });
+      i.addEventListener("input", () => { store[q.id] = i.value.trim(); update(); });
+      f.appendChild(i);
+    }
+    return f;
+  }
+
+  const about = document.getElementById("about");
+  FORM.about.forEach(q => about.appendChild(question(q, answers.about)));
+
+  const secs = document.getElementById("sections");
+  FORM.sections.forEach((s, i) => {
+    const body = el("div", { class: "body" });
+    if (s.lead) body.appendChild(el("p", { class: "sec-lead", text: s.lead }));
+    s.tasks.forEach(t => {
+      const a = answers.tasks[t.n] = { ease: null, use: null, comment: "", skipped: false };
+      const card = el("div", { class: "card task", id: "task-" + t.n });
+      const skip = el("button", { type: "button", class: "skip", text: "Не стосується мене" });
+      skip.addEventListener("click", () => {
+        a.skipped = !a.skipped;
+        card.classList.toggle("skipped", a.skipped);
+        skip.textContent = a.skipped ? "Повернути" : "Не стосується мене";
+        update();
+      });
+      const cmt = el("textarea", { id: "c-" + t.n, placeholder: "Що заважало або чого бракує (необовʼязково)" });
+      cmt.addEventListener("input", () => { a.comment = cmt.value.trim(); });
+      card.append(
+        el("div", { class: "sym", "aria-hidden": "true", text: String(t.n) }),
+        el("div", {},
+          el("p", { class: "situation", text: t.situation }),
+          el("p", { class: "action" }, el("b", { text: "Спробуйте: " }), t.action),
+        t.video ? el("p", { class: "vid" }, "Як це зробити: ", el("a", { href: VIDEOS, target: "_blank", rel: "noopener", text: (t.video.includes(",") ? "відео " : "відео ") + t.video })) : null,
+          el("div", { class: "rates" },
+            el("div", {}, el("div", { class: "rate-name" }, "Зручність: ", el("span", { text: FORM.scales.ease.question.toLowerCase() })), scale("ease", v => { a.ease = v; update(); })),
+            el("div", {}, el("div", { class: "rate-name" }, "Користь: ", el("span", { text: FORM.scales.use.question.toLowerCase() })), scale("use", v => { a.use = v; update(); }))),
+          el("div", { class: "cmt" }, cmt)),
+        skip
+      );
+      body.appendChild(card);
+    });
+    if (s.questions && s.questions.length) {
+      const c = el("div", { class: "card" });
+      s.questions.forEach(q => c.appendChild(question(q, answers.questions)));
+      body.appendChild(c);
+    }
+    secs.appendChild(el("section", { class: "sec" },
+      el("div", { class: "sec-h" }, el("div", { class: "sec-n", text: String(i + 1) }), el("h2", { text: s.title })), body));
+  });
+
+  const gen = document.getElementById("general");
+  FORM.general.forEach(q => gen.appendChild(question(q, answers.general)));
+
+  function update() {
+    let done = 0;
+    allTasks.forEach(t => {
+      const a = answers.tasks[t.n];
+      const rated = !!(a.ease && a.use) && !a.skipped;
+      if (rated || a.skipped) done++;
+      document.getElementById("task-" + t.n).classList.toggle("done", rated);
+      for (const id of ["fr-", "mi-"]) {
+        const n = document.getElementById(id + t.n);
+        n.classList.toggle("done", rated);
+        n.classList.toggle("na", a.skipped);
+      }
+    });
+    const req = FORM.about.filter(q => q.required);
+    const p = Math.round((done + req.filter(q => answers.about[q.id]).length) / (allTasks.length + req.length) * 100);
+    document.getElementById("pct").textContent = p + "%";
+    if (document.querySelector(".need")) {
+      const { block, gaps } = check();
+      const still = new Set(block.concat(gaps).map(i => { const n = document.getElementById(i.target); return n && (n.closest(".card, .field") || n); }));
+      document.querySelectorAll(".need").forEach(n => { if (!still.has(n)) n.classList.remove("need"); });
+    }
+  }
+
+  function result() {
+    return { form: "sich-osh-prototype", version: FORM.version, savedAt: new Date().toISOString(),
+      about: answers.about, tasks: answers.tasks, questions: answers.questions, general: answers.general };
+  }
+  function check() {
+    const block = [], gaps = [];
+    FORM.about.filter(q => q.required && !answers.about[q.id]).forEach(q => block.push({ text: q.label, target: "q-" + q.id, fallback: "about" }));
+    allTasks.forEach(t => {
+      const a = answers.tasks[t.n];
+      if (a.skipped || (a.ease && a.use)) return;
+      const what = !a.ease && !a.use ? "зручність і користь" : !a.ease ? "зручність" : "користь";
+      gaps.push({ text: "Ситуація " + t.n + ": не оцінено " + what, target: "task-" + t.n });
+    });
+    FORM.sections.forEach(sec => (sec.questions || []).filter(q => q.type !== "long" && !answers.questions[q.id]).forEach(q => gaps.push({ text: q.label, target: "f-" + q.id })));
+    FORM.general.filter(q => q.type !== "long" && !answers.general[q.id]).forEach(q => gaps.push({ text: q.label, target: "f-" + q.id }));
+    return { block, gaps };
+  }
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+  const gapsBox = document.getElementById("gaps"), mainBtns = document.getElementById("main-btns");
+  function hideGaps() { gapsBox.classList.remove("show"); gapsBox.innerHTML = ""; mainBtns.style.display = ""; document.querySelectorAll(".need").forEach(n => n.classList.remove("need")); }
+  function go(id) {
+    const n = document.getElementById(id); if (!n) return;
+    const box = n.closest(".card, .field") || n;
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (n.focus && n.matches("input, textarea")) setTimeout(() => n.focus({ preventScroll: true }), 400);
+  }
+  // Показує, що не заповнено. Повертає true, якщо можна надсилати одразу.
+  function guard(onForce) {
+    hideGaps();
+    const { block, gaps } = check();
+    if (!block.length && !gaps.length) return true;
+    const items = block.length ? block : gaps;
+    items.forEach(i => { const n = document.getElementById(i.target); if (n) (n.closest(".card, .field") || n).classList.add("need"); });
+    const ul = el("ul", {}, ...items.map(i => { const a = el("a", { href: "#" + i.target, text: i.text }); a.addEventListener("click", e => { e.preventDefault(); go(i.target); }); return el("li", {}, a); }));
+    const btns = el("div", { class: "btns" });
+    const back = el("button", { class: block.length ? "btn ghost" : "btn", type: "button", text: "Перейти до незаповненого" });
+    back.addEventListener("click", () => go(items[0].target));
+    btns.appendChild(back);
+    if (!block.length) {
+      const force = el("button", { class: "btn ghost", type: "button", text: "Надіслати як є" });
+      force.addEventListener("click", () => { hideGaps(); onForce(); });
+      btns.appendChild(force);
+    }
+    gapsBox.append(
+      el("h3", { text: block.length ? "Не заповнено обовʼязкові поля" : "Не все заповнено" }),
+      el("p", { text: block.length ? "Без них відповіді не надіслати. Заповніть і натисніть «Надіслати» ще раз." : "Заповніть пропущене або надішліть як є. Якщо ситуація вас не стосується - позначте «Не стосується мене»." }),
+      ul, btns);
+    gapsBox.classList.add("show"); if (!block.length) mainBtns.style.display = "none";
+    gapsBox.focus({ preventScroll: true });
+    gapsBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    return false;
+  }
+  const tr = { а:"a",б:"b",в:"v",г:"h",ґ:"g",д:"d",е:"e",є:"ie",ж:"zh",з:"z",и:"y",і:"i",ї:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ь:"",ю:"iu",я:"ia" };
+  const safe = s => (s || "").toLowerCase().split("").map(c => tr[c] !== undefined ? tr[c] : c).join("").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 30);
+
+  document.getElementById("save").addEventListener("click", () => {
+    const r = result();
+    const name = ["anketa_OSHS", safe(r.about.callsign), safe(r.about.unit), r.savedAt.slice(0, 16).replace(/[-:T]/g, "")].filter(Boolean).join("_") + ".json";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 2)], { type: "application/json" }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("Файл збережено: " + name);
+  });
+  // Надсилання в Google Форму: значення заповнюються з попередньо заповненого посилання
+  const GFORM = { action: "https://docs.google.com/forms/d/e/1FAIpQLSdmFvHc7Bs3MXzMph7M5ONN3usXQczhuRMOrlO_zKo2iVMPkQ/formResponse", role: "entry.1159236565", unit: "entry.1944789549", callsign: "entry.179938985", email: "entry.333433907", json: "entry.1625697859" };
+  const sendBtn = document.getElementById("send"), sentBox = document.getElementById("sent");
+  if (!GFORM.action) { sendBtn.hidden = true; document.getElementById("save").hidden = false; }
+  function send() {
+    const r = result();
+    const body = new URLSearchParams();
+    const put = (k, v) => { if (k) body.append(k, v || ""); };
+    put(GFORM.role, r.about.role); put(GFORM.unit, r.about.unit); put(GFORM.callsign, r.about.callsign);
+    put(GFORM.json, JSON.stringify(r));
+    sendBtn.disabled = true; sendBtn.textContent = "Надсилаю…"; sentBox.textContent = "";
+    const ok = () => {
+      const t = new Date();
+      document.getElementById("thanks-time").textContent = "Надіслано о " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + ".";
+      document.querySelector(".finish").classList.add("done");
+      document.querySelector(".finish").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const fail = () => {
+      sendBtn.disabled = false; sendBtn.textContent = "Спробувати ще раз";
+      document.getElementById("save").hidden = false;
+      sentBox.textContent = "Не вдалося надіслати (можливо, немає інтернету). Спробуйте ще раз або збережіть відповіді у файл і передайте його організатору.";
+    };
+    // no-cors: відповідь Google непрозора, але мережева помилка дає reject - тоді показуємо «не вдалося»
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
+    fetch(GFORM.action, { method: "POST", mode: "no-cors", body, signal: ctl.signal })
+      .then(() => { clearTimeout(timer); ok(); })
+      .catch(() => { clearTimeout(timer); fail(); });
+  }
+  sendBtn.addEventListener("click", () => { if (guard(send)) send(); });
+  update();
+}
+</script>
+</body>
+</html>
